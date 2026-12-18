@@ -1,4 +1,4 @@
-package com.EduTrack.Classroom.StudentManagementSystem.Responce;
+package com.EduTrack.Classroom.StudentManagementSystem.response;
 
 public class ApiResponse<T>
 {
@@ -8,7 +8,6 @@ public class ApiResponse<T>
 
     public ApiResponse()
     {
-
     }
 
     public ApiResponse(boolean success, String message, T data)
@@ -21,30 +20,20 @@ public class ApiResponse<T>
     public static <T> ApiResponse<T> success(String message, T data)
     {
         ApiResponse<T> response = new ApiResponse<>();
-
         response.setSuccess(true);
         response.setMessage(message);
         response.setData(data);
-
         return response;
     }
 
     public static <T> ApiResponse<T> failure(String message, T data)
     {
         ApiResponse<T> response = new ApiResponse<>();
-
         response.setSuccess(false);
         response.setMessage(message);
         response.setData(data);
-
         return response;
     }
-
-
-
-
-
-
 
     public boolean isSuccess()
     {

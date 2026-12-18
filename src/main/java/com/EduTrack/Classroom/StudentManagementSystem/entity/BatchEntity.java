@@ -1,8 +1,18 @@
 package com.EduTrack.Classroom.StudentManagementSystem.entity;
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Document(collection = "batches")
 public class BatchEntity
 {
@@ -13,33 +23,17 @@ public class BatchEntity
 
     private String course;
 
-    public String getId()
-    {
-        return id;
-    }
+    private String duration;
 
-    public void setId(String id)
-    {
-        this.id = id;
-    }
+    private Double fees;
 
-    public String getBatchName()
-    {
-        return batchName;
-    }
+    // Soft delete — record stays in DB, just marked inactive
+    private boolean active = true;
 
-    public void setBatchName(String batchName)
-    {
-        this.batchName = batchName;
-    }
+    // Audit fields — auto-populated by @EnableMongoAuditing
+    @CreatedDate
+    private LocalDateTime createdAt;
 
-    public String getCourse()
-    {
-        return course;
-    }
-
-    public void setCourse(String course)
-    {
-        this.course = course;
-    }
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
 }

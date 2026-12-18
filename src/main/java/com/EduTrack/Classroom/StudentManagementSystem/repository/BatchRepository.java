@@ -11,5 +11,7 @@ public interface BatchRepository extends MongoRepository<BatchEntity,String>
 
     boolean existsByBatchName(String batchName);
 
+    boolean existsByBatchNameAndIdNot(String batchName,String id);
+
 
 }

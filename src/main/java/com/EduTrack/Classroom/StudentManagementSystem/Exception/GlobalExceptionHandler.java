@@ -1,9 +1,10 @@
 package com.EduTrack.Classroom.StudentManagementSystem.Exception;
 
 
-import com.EduTrack.Classroom.StudentManagementSystem.Responce.ApiResponse;
+import com.EduTrack.Classroom.StudentManagementSystem.response.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -55,6 +56,16 @@ public class GlobalExceptionHandler
     public ResponseEntity<ApiResponse<String>> handleDuplicateBatch(DuplicateBatchException ex)
     {
         return  new ResponseEntity<>(ApiResponse.failure(ex.getMessage(),null),HttpStatus.BAD_REQUEST);
+    }
+
+    // Triggered by @PreAuthorize when a user doesn't have the required role
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiResponse<String>> handleAccessDenied(AccessDeniedException ex)
+    {
+        return new ResponseEntity<>(
+                ApiResponse.failure("Access denied: you don't have permission to perform this action", null),
+                HttpStatus.FORBIDDEN   // 403
+        );
     }
 
     @ExceptionHandler(Exception.class)

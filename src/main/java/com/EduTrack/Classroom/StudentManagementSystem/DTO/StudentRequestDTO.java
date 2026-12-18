@@ -2,12 +2,16 @@ package com.EduTrack.Classroom.StudentManagementSystem.DTO;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
-
-
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class StudentRequestDTO
 {
-
     @NotBlank(message = "Name is required")
     private String name;
 
@@ -18,34 +22,10 @@ public class StudentRequestDTO
     @NotBlank(message = "Batch name is required")
     private String batchName;
 
-    public String getName()
-    {
-        return name;
-    }
+    @NotBlank(message = "Phone number is required")
+    @Pattern(regexp = "^[0-9]{10}$", message = "Phone number must be exactly 10 digits")
+    private String phoneNumber;
 
-    public void setName(String name)
-    {
-        this.name = name;
-    }
-
-    public String getEmail()
-    {
-        return email;
-    }
-
-    public void setEmail(String email)
-    {
-        this.email = email;
-    }
-
-    public String getBatchName()
-    {
-        return batchName;
-    }
-
-    public  void setBatchName(String batchName)
-    {
-        this.batchName  = batchName;
-    }
-
+    @NotBlank(message = "Address is required")
+    private String address;
 }

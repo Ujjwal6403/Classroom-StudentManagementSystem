@@ -1,38 +1,22 @@
 package com.EduTrack.Classroom.StudentManagementSystem.DTO;
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class BatchResponseDTO
 {
     private String id;
     private String batchName;
     private String course;
-
-    public String getId()
-    {
-        return id;
-    }
-
-    public void setId(String id)
-    {
-        this.id = id;
-    }
-
-    public String getBatchName()
-    {
-        return batchName;
-    }
-
-    public void setBatchName(String batchName)
-    {
-        this.batchName = batchName;
-    }
-
-    public String getCourse()
-    {
-        return course;
-    }
-
-    public void setCourse(String course)
-    {
-        this.course = course;
-    }
+    private String duration;
+    private Double fees;
+    private boolean active;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }
